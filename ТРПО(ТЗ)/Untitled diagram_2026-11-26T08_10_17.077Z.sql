@@ -1,0 +1,109 @@
+CREATE TABLE IF NOT EXISTS "users" (
+	"id" INTEGER NOT NULL,
+	"full_name" VARCHAR(150),
+	"login" VARCHAR(50) NOT NULL UNIQUE,
+	"password_hash" VARCHAR(255) NOT NULL,
+	"role" VARCHAR(50) NOT NULL,
+	"department" VARCHAR(100),
+	"email" VARCHAR(100) UNIQUE,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "categories" (
+	"id" INTEGER NOT NULL,
+	"name" VARCHAR(50) NOT NULL UNIQUE,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "priorities" (
+	"id" INTEGER NOT NULL,
+	"name" VARCHAR(50) NOT NULL UNIQUE,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "severities" (
+	"id" INTEGER NOT NULL,
+	"name" VARCHAR(50) NOT NULL UNIQUE,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "statuses" (
+	"id" INTEGER NOT NULL,
+	"name" VARCHAR(50) NOT NULL UNIQUE,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "tickets" (
+	"id" BIGINT NOT NULL,
+	"created_at" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	"closed_at" TIMESTAMP,
+	"subject" VARCHAR(200) NOT NULL,
+	"description" VARCHAR(255) NOT NULL,
+	"assignee_id" INTEGER,
+	"requester_id" INTEGER NOT NULL,
+	"category_id" INTEGER NOT NULL,
+	"priority_id" INTEGER NOT NULL,
+	"severity_id" INTEGER NOT NULL,
+	"status_id" INTEGER NOT NULL,
+	"rejection_reason" VARCHAR(255),
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "comments" (
+	"id" BIGINT NOT NULL,
+	"content" VARCHAR(255) NOT NULL,
+	"created_at" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	"ticket_id" INTEGER NOT NULL,
+	"author_id" INTEGER NOT NULL,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "equipment" (
+	"id" INTEGER NOT NULL,
+	"name" VARCHAR(150) NOT NULL,
+	"quantity" INTEGER NOT NULL DEFAULT 0,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE IF NOT EXISTS "equipment_write_offs" (
+	"id" BIGINT NOT NULL,
+	"quantity" INTEGER NOT NULL,
+	"worker_id" INTEGER NOT NULL,
+	"equipment_id" INTEGER NOT NULL,
+	"ticket_id" INTEGER NOT NULL,
+	PRIMARY KEY("id")
+);
+
+ALTER TABLE "tickets"
+ADD FOREIGN KEY("assignee_id") REFERENCES "users"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "tickets"
+ADD FOREIGN KEY("requester_id") REFERENCES "users"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "tickets"
+ADD FOREIGN KEY("category_id") REFERENCES "categories"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "tickets"
+ADD FOREIGN KEY("priority_id") REFERENCES "priorities"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "tickets"
+ADD FOREIGN KEY("severity_id") REFERENCES "severities"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "tickets"
+ADD FOREIGN KEY("status_id") REFERENCES "statuses"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "comments"
+ADD FOREIGN KEY("ticket_id") REFERENCES "tickets"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "comments"
+ADD FOREIGN KEY("author_id") REFERENCES "users"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "equipment_write_offs"
+ADD FOREIGN KEY("worker_id") REFERENCES "users"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "equipment_write_offs"
+ADD FOREIGN KEY("equipment_id") REFERENCES "equipment"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE "equipment_write_offs"
+ADD FOREIGN KEY("ticket_id") REFERENCES "tickets"("id")
+ON UPDATE NO ACTION ON DELETE NO ACTION;

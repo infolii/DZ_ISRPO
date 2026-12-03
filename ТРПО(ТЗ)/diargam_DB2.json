@@ -1,0 +1,1004 @@
+{
+  "tables": [
+    {
+      "name": "users",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "0iPVIV_frTkr8ytiPpxzL",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "Q0PWP_BSZQXaKGYBWy2_t",
+          "name": "full_name",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 150,
+          "check": ""
+        },
+        {
+          "id": "lqauVFsfdLIPS7niwPMYg",
+          "name": "login",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": true,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 50,
+          "check": ""
+        },
+        {
+          "id": "DyfexQovcRBij1ZVRTTXm",
+          "name": "password_hash",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 255,
+          "check": ""
+        },
+        {
+          "id": "NoFDZZQVXsayzY8Na5Dvo",
+          "name": "role",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 50,
+          "check": ""
+        },
+        {
+          "id": "xJVCYJzb5_jOo7868MBXl",
+          "name": "department",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": false,
+          "default": "",
+          "size": 100,
+          "check": ""
+        },
+        {
+          "id": "gg40I3lMT05QL7GyZZa6b",
+          "name": "email",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": true,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 100,
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "LB4oVwi5PUZMZEISUwZW2",
+      "x": 1302.2222222222217,
+      "y": 340.888888888889
+    },
+    {
+      "name": "categories",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "0E1GtYR2IbRked4fAEaQZ",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "VnvYavO1OXRjHzyQY0FLh",
+          "name": "name",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": true,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 50,
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "tPRQ8ObqKY-CFsWBbNBsZ",
+      "x": 662.2222222222213,
+      "y": 668
+    },
+    {
+      "name": "priorities",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "uOc1yi0weg0Oz2UPOKiGM",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "lp_501lzYZe_pJWHwn0n8",
+          "name": "name",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": true,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 50,
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "7UN6cCYC93zCsAOags2ti",
+      "x": 640.0000000000002,
+      "y": 840.9999999999999
+    },
+    {
+      "name": "severities",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "ZeMDB6MY29NGn-B-LILxE",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "YrpFkdMAgDtkF5MHduOvc",
+          "name": "name",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": true,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 50,
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "VojpEM2fXcPddNN91tOGk",
+      "x": 606.6666666666665,
+      "y": 994.4444444444448
+    },
+    {
+      "name": "statuses",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "QX_j8xWFebMhnbaxv8OSm",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "VybL6TzVJghUG5gvjBOAK",
+          "name": "name",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": true,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 50,
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "GdPGGBNCcrd9ohddujzQH",
+      "x": 551.1111111111109,
+      "y": 1134.5555555555557
+    },
+    {
+      "name": "tickets",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "A20XTVg1Vk1NuJNQDdUDg",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "xeHBqLq2GZI1TyBW1_8N6",
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "CURRENT_TIMESTAMP",
+          "check": ""
+        },
+        {
+          "id": "yo8lRveIJLgjFKJZIfyWz",
+          "name": "closed_at",
+          "type": "TIMESTAMP",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "EPNmAVJVgDPRyRohFCiKI",
+          "name": "subject",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 200,
+          "check": ""
+        },
+        {
+          "id": "qj3ilabtu2cl72S9wEJxl",
+          "name": "description",
+          "type": "TEXT",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "7LlGKUIOKTfUGObMfvLMX",
+          "name": "assignee_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "FJqD3iQCT95vrnQ1xY8pj",
+          "name": "requester_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "1uwesRTPKiuZbTtHv-ATC",
+          "name": "category_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "cO1HawiBM1HmSmmEe97aN",
+          "name": "priority_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "OF3tairtTBVLlloBr7cf7",
+          "name": "severity_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "YFbBPRA5IDGPiP-0x1M20",
+          "name": "status_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "brCIiIHNxnz6osQ-LGXLU",
+          "name": "rejection_reason",
+          "type": "TEXT",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": false,
+          "default": "",
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "CqU0EyOnLfVrKTYD4iNCF",
+      "x": -254.44444444444434,
+      "y": 412.9722222222223
+    },
+    {
+      "name": "comments",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "cj1AwrhfFBoSEzHjIqnKQ",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "0VWTSZKeYmi8AMIBjWKKs",
+          "name": "content",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": "",
+          "size": 255
+        },
+        {
+          "id": "aCrtkvUVH7I53s9-OtmMi",
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "CURRENT_TIMESTAMP",
+          "check": ""
+        },
+        {
+          "id": "4-UdUGQPFfSD0tmZm8IEC",
+          "name": "ticket_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "hpVwwwYOpMTzyP9xPPYK6",
+          "name": "author_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "Rfjb_Fdw62Vwtbx2waP12",
+      "x": 362.2222222222217,
+      "y": 120.75000000000017,
+      "locked": false
+    },
+    {
+      "name": "equipment",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "4uG7gBACThRotWdZ3gIXM",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "A42wJQYdlHBuVaoXc4_dR",
+          "name": "name",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 150,
+          "check": ""
+        },
+        {
+          "id": "vZ4ft8e6XDSH3RlhVlrar",
+          "name": "quantity",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "0",
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "jsC-yGB8NO1RTxng7GgFL",
+      "x": 853.3333333333342,
+      "y": -308.88888888888886
+    },
+    {
+      "name": "equipment_statuses",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "0DsKkuIITT2He4py0ec2P",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "jR_c0ksHbio_BDzwrLU9z",
+          "name": "name",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": true,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "size": 50,
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "i1wfUZbJa_opfpNBQmBo-",
+      "x": 1055.5555555555543,
+      "y": -112.00000000000011
+    },
+    {
+      "name": "equipment_requests",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "BkZ_bVbbbWJpPpZvYK3-g",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "4NssKpBMUYlGjvsYblHlS",
+          "name": "description",
+          "type": "VARCHAR",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": "",
+          "size": 255
+        },
+        {
+          "id": "PAYUF7ZCdKA_5iV5q3L5L",
+          "name": "quantity",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "YAIToYO1cx8ZOn2KOXm4s",
+          "name": "equipment_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "IeKm5490rs-FMm6WHpq7W",
+          "name": "status_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "zwKA4h9qV20J15yPSxXCx",
+          "name": "worker_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "yAeTSiRG7hyOhuQzFvbLG",
+          "name": "admin_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": false,
+          "default": "",
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "9aPYWF8BAr8X4-uz59B1a",
+      "x": 1550,
+      "y": -310.24999999999994
+    },
+    {
+      "name": "equipment_write_offs",
+      "comment": "",
+      "color": "#175e7a",
+      "fields": [
+        {
+          "id": "ImjxxB06enBSo0psoO6no",
+          "name": "id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": false,
+          "primary": true,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "4Q5oDV8ChbXzHFqneTIjq",
+          "name": "quantity",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "EVVdchxiCLWl2kguFO9Ac",
+          "name": "worker_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "8s0zwN_AqywAxf79fdHnJ",
+          "name": "equipment_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        },
+        {
+          "id": "GdE53F_lbb9Y0ld8YCg1Z",
+          "name": "ticket_id",
+          "type": "INTEGER",
+          "comment": "",
+          "unique": false,
+          "increment": false,
+          "notNull": true,
+          "primary": false,
+          "default": "",
+          "check": ""
+        }
+      ],
+      "indices": [],
+      "uniqueConstraints": [],
+      "id": "YzQ_eGInqYxw4iEqEsa6o",
+      "x": 104.44444444444434,
+      "y": -247.55555555555523
+    }
+  ],
+  "relationships": [
+    {
+      "name": "fk_tickets_assignee_id_users",
+      "startTableId": "CqU0EyOnLfVrKTYD4iNCF",
+      "startFieldId": "7LlGKUIOKTfUGObMfvLMX",
+      "endTableId": "LB4oVwi5PUZMZEISUwZW2",
+      "endFieldId": "0iPVIV_frTkr8ytiPpxzL",
+      "fields": [
+        {
+          "startFieldId": "7LlGKUIOKTfUGObMfvLMX",
+          "endFieldId": "0iPVIV_frTkr8ytiPpxzL"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 0
+    },
+    {
+      "name": "fk_tickets_requester_id_users",
+      "startTableId": "CqU0EyOnLfVrKTYD4iNCF",
+      "startFieldId": "FJqD3iQCT95vrnQ1xY8pj",
+      "endTableId": "LB4oVwi5PUZMZEISUwZW2",
+      "endFieldId": "0iPVIV_frTkr8ytiPpxzL",
+      "fields": [
+        {
+          "startFieldId": "FJqD3iQCT95vrnQ1xY8pj",
+          "endFieldId": "0iPVIV_frTkr8ytiPpxzL"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 1
+    },
+    {
+      "name": "fk_tickets_category_id_categories",
+      "startTableId": "CqU0EyOnLfVrKTYD4iNCF",
+      "startFieldId": "1uwesRTPKiuZbTtHv-ATC",
+      "endTableId": "tPRQ8ObqKY-CFsWBbNBsZ",
+      "endFieldId": "0E1GtYR2IbRked4fAEaQZ",
+      "fields": [
+        {
+          "startFieldId": "1uwesRTPKiuZbTtHv-ATC",
+          "endFieldId": "0E1GtYR2IbRked4fAEaQZ"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 2
+    },
+    {
+      "name": "fk_tickets_priority_id_priorities",
+      "startTableId": "CqU0EyOnLfVrKTYD4iNCF",
+      "startFieldId": "cO1HawiBM1HmSmmEe97aN",
+      "endTableId": "7UN6cCYC93zCsAOags2ti",
+      "endFieldId": "uOc1yi0weg0Oz2UPOKiGM",
+      "fields": [
+        {
+          "startFieldId": "cO1HawiBM1HmSmmEe97aN",
+          "endFieldId": "uOc1yi0weg0Oz2UPOKiGM"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 3
+    },
+    {
+      "name": "fk_tickets_severity_id_severities",
+      "startTableId": "CqU0EyOnLfVrKTYD4iNCF",
+      "startFieldId": "OF3tairtTBVLlloBr7cf7",
+      "endTableId": "VojpEM2fXcPddNN91tOGk",
+      "endFieldId": "ZeMDB6MY29NGn-B-LILxE",
+      "fields": [
+        {
+          "startFieldId": "OF3tairtTBVLlloBr7cf7",
+          "endFieldId": "ZeMDB6MY29NGn-B-LILxE"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 4
+    },
+    {
+      "name": "fk_tickets_status_id_statuses",
+      "startTableId": "CqU0EyOnLfVrKTYD4iNCF",
+      "startFieldId": "YFbBPRA5IDGPiP-0x1M20",
+      "endTableId": "GdPGGBNCcrd9ohddujzQH",
+      "endFieldId": "QX_j8xWFebMhnbaxv8OSm",
+      "fields": [
+        {
+          "startFieldId": "YFbBPRA5IDGPiP-0x1M20",
+          "endFieldId": "QX_j8xWFebMhnbaxv8OSm"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 5
+    },
+    {
+      "name": "fk_comments_ticket_id_tickets",
+      "startTableId": "Rfjb_Fdw62Vwtbx2waP12",
+      "startFieldId": "4-UdUGQPFfSD0tmZm8IEC",
+      "endTableId": "CqU0EyOnLfVrKTYD4iNCF",
+      "endFieldId": "A20XTVg1Vk1NuJNQDdUDg",
+      "fields": [
+        {
+          "startFieldId": "4-UdUGQPFfSD0tmZm8IEC",
+          "endFieldId": "A20XTVg1Vk1NuJNQDdUDg"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 6
+    },
+    {
+      "name": "fk_comments_author_id_users",
+      "startTableId": "Rfjb_Fdw62Vwtbx2waP12",
+      "startFieldId": "hpVwwwYOpMTzyP9xPPYK6",
+      "endTableId": "LB4oVwi5PUZMZEISUwZW2",
+      "endFieldId": "0iPVIV_frTkr8ytiPpxzL",
+      "fields": [
+        {
+          "startFieldId": "hpVwwwYOpMTzyP9xPPYK6",
+          "endFieldId": "0iPVIV_frTkr8ytiPpxzL"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 7
+    },
+    {
+      "name": "fk_equipment_requests_equipment_id_equipment",
+      "startTableId": "9aPYWF8BAr8X4-uz59B1a",
+      "startFieldId": "YAIToYO1cx8ZOn2KOXm4s",
+      "endTableId": "jsC-yGB8NO1RTxng7GgFL",
+      "endFieldId": "4uG7gBACThRotWdZ3gIXM",
+      "fields": [
+        {
+          "startFieldId": "YAIToYO1cx8ZOn2KOXm4s",
+          "endFieldId": "4uG7gBACThRotWdZ3gIXM"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 8
+    },
+    {
+      "name": "fk_equipment_requests_status_id_equipment_statuses",
+      "startTableId": "9aPYWF8BAr8X4-uz59B1a",
+      "startFieldId": "IeKm5490rs-FMm6WHpq7W",
+      "endTableId": "i1wfUZbJa_opfpNBQmBo-",
+      "endFieldId": "0DsKkuIITT2He4py0ec2P",
+      "fields": [
+        {
+          "startFieldId": "IeKm5490rs-FMm6WHpq7W",
+          "endFieldId": "0DsKkuIITT2He4py0ec2P"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 9
+    },
+    {
+      "name": "fk_equipment_requests_worker_id_users",
+      "startTableId": "9aPYWF8BAr8X4-uz59B1a",
+      "startFieldId": "zwKA4h9qV20J15yPSxXCx",
+      "endTableId": "LB4oVwi5PUZMZEISUwZW2",
+      "endFieldId": "0iPVIV_frTkr8ytiPpxzL",
+      "fields": [
+        {
+          "startFieldId": "zwKA4h9qV20J15yPSxXCx",
+          "endFieldId": "0iPVIV_frTkr8ytiPpxzL"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 10
+    },
+    {
+      "name": "fk_equipment_requests_admin_id_users",
+      "startTableId": "9aPYWF8BAr8X4-uz59B1a",
+      "startFieldId": "yAeTSiRG7hyOhuQzFvbLG",
+      "endTableId": "LB4oVwi5PUZMZEISUwZW2",
+      "endFieldId": "0iPVIV_frTkr8ytiPpxzL",
+      "fields": [
+        {
+          "startFieldId": "yAeTSiRG7hyOhuQzFvbLG",
+          "endFieldId": "0iPVIV_frTkr8ytiPpxzL"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 11
+    },
+    {
+      "name": "fk_equipment_write_offs_worker_id_users",
+      "startTableId": "YzQ_eGInqYxw4iEqEsa6o",
+      "startFieldId": "EVVdchxiCLWl2kguFO9Ac",
+      "endTableId": "LB4oVwi5PUZMZEISUwZW2",
+      "endFieldId": "0iPVIV_frTkr8ytiPpxzL",
+      "fields": [
+        {
+          "startFieldId": "EVVdchxiCLWl2kguFO9Ac",
+          "endFieldId": "0iPVIV_frTkr8ytiPpxzL"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 12
+    },
+    {
+      "name": "fk_equipment_write_offs_equipment_id_equipment",
+      "startTableId": "YzQ_eGInqYxw4iEqEsa6o",
+      "startFieldId": "8s0zwN_AqywAxf79fdHnJ",
+      "endTableId": "jsC-yGB8NO1RTxng7GgFL",
+      "endFieldId": "4uG7gBACThRotWdZ3gIXM",
+      "fields": [
+        {
+          "startFieldId": "8s0zwN_AqywAxf79fdHnJ",
+          "endFieldId": "4uG7gBACThRotWdZ3gIXM"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 13
+    },
+    {
+      "name": "fk_equipment_write_offs_ticket_id_tickets",
+      "startTableId": "YzQ_eGInqYxw4iEqEsa6o",
+      "startFieldId": "GdE53F_lbb9Y0ld8YCg1Z",
+      "endTableId": "CqU0EyOnLfVrKTYD4iNCF",
+      "endFieldId": "A20XTVg1Vk1NuJNQDdUDg",
+      "fields": [
+        {
+          "startFieldId": "GdE53F_lbb9Y0ld8YCg1Z",
+          "endFieldId": "A20XTVg1Vk1NuJNQDdUDg"
+        }
+      ],
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "cardinality": "many_to_one",
+      "id": 14
+    }
+  ],
+  "notes": [],
+  "subjectAreas": [],
+  "views": [],
+  "database": "postgresql",
+  "types": [],
+  "enums": [],
+  "title": "Untitled Diagram"
+}
