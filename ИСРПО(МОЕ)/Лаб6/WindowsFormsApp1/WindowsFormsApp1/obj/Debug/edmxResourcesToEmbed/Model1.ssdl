@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище TicketDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="categories">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="comments">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="content" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="created_at" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="ticket_id" Type="int" Nullable="false" />
+    <Property Name="author_id" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="equipment">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="quantity" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="equipment_requests">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="description" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="quantity" Type="int" Nullable="false" />
+    <Property Name="equipment_id" Type="int" Nullable="false" />
+    <Property Name="status_id" Type="int" Nullable="false" />
+    <Property Name="worker_id" Type="int" Nullable="false" />
+    <Property Name="admin_id" Type="int" />
+  </EntityType>
+  <EntityType Name="equipment_statuses">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="equipment_write_offs">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="quantity" Type="int" Nullable="false" />
+    <Property Name="worker_id" Type="int" Nullable="false" />
+    <Property Name="equipment_id" Type="int" Nullable="false" />
+    <Property Name="ticket_id" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="priorities">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="severities">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="statuses">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tickets">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="created_at" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="closed_at" Type="datetime2" Precision="7" />
+    <Property Name="subject" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="description" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="assignee_id" Type="int" />
+    <Property Name="requester_id" Type="int" Nullable="false" />
+    <Property Name="category_id" Type="int" Nullable="false" />
+    <Property Name="priority_id" Type="int" Nullable="false" />
+    <Property Name="severity_id" Type="int" Nullable="false" />
+    <Property Name="status_id" Type="int" Nullable="false" />
+    <Property Name="rejection_reason" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="users">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="full_name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="login" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="password_hash" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="role" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="department" Type="nvarchar" MaxLength="100" />
+    <Property Name="email" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__comments__author__70DDC3D8">
+    <End Role="users" Type="Self.users" Multiplicity="1" />
+    <End Role="comments" Type="Self.comments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="comments">
+        <PropertyRef Name="author_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__comments__ticket__6FE99F9F">
+    <End Role="tickets" Type="Self.tickets" Multiplicity="1" />
+    <End Role="comments" Type="Self.comments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tickets">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="comments">
+        <PropertyRef Name="ticket_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__equipment__admin__74AE54BC">
+    <End Role="users" Type="Self.users" Multiplicity="0..1" />
+    <End Role="equipment_requests" Type="Self.equipment_requests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="equipment_requests">
+        <PropertyRef Name="admin_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__equipment__equip__71D1E811">
+    <End Role="equipment" Type="Self.equipment" Multiplicity="1" />
+    <End Role="equipment_requests" Type="Self.equipment_requests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="equipment">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="equipment_requests">
+        <PropertyRef Name="equipment_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__equipment__equip__76969D2E">
+    <End Role="equipment" Type="Self.equipment" Multiplicity="1" />
+    <End Role="equipment_write_offs" Type="Self.equipment_write_offs" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="equipment">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="equipment_write_offs">
+        <PropertyRef Name="equipment_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__equipment__statu__72C60C4A">
+    <End Role="equipment_statuses" Type="Self.equipment_statuses" Multiplicity="1" />
+    <End Role="equipment_requests" Type="Self.equipment_requests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="equipment_statuses">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="equipment_requests">
+        <PropertyRef Name="status_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__equipment__ticke__778AC167">
+    <End Role="tickets" Type="Self.tickets" Multiplicity="1" />
+    <End Role="equipment_write_offs" Type="Self.equipment_write_offs" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tickets">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="equipment_write_offs">
+        <PropertyRef Name="ticket_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__equipment__worke__73BA3083">
+    <End Role="users" Type="Self.users" Multiplicity="1" />
+    <End Role="equipment_requests" Type="Self.equipment_requests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="equipment_requests">
+        <PropertyRef Name="worker_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__equipment__worke__75A278F5">
+    <End Role="users" Type="Self.users" Multiplicity="1" />
+    <End Role="equipment_write_offs" Type="Self.equipment_write_offs" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="equipment_write_offs">
+        <PropertyRef Name="worker_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__tickets__assigne__6A30C649">
+    <End Role="users" Type="Self.users" Multiplicity="0..1" />
+    <End Role="tickets" Type="Self.tickets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="tickets">
+        <PropertyRef Name="assignee_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__tickets__categor__6C190EBB">
+    <End Role="categories" Type="Self.categories" Multiplicity="1" />
+    <End Role="tickets" Type="Self.tickets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="categories">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="tickets">
+        <PropertyRef Name="category_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__tickets__priorit__6D0D32F4">
+    <End Role="priorities" Type="Self.priorities" Multiplicity="1" />
+    <End Role="tickets" Type="Self.tickets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="priorities">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="tickets">
+        <PropertyRef Name="priority_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__tickets__request__6B24EA82">
+    <End Role="users" Type="Self.users" Multiplicity="1" />
+    <End Role="tickets" Type="Self.tickets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="tickets">
+        <PropertyRef Name="requester_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__tickets__severit__6E01572D">
+    <End Role="severities" Type="Self.severities" Multiplicity="1" />
+    <End Role="tickets" Type="Self.tickets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="severities">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="tickets">
+        <PropertyRef Name="severity_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__tickets__status___6EF57B66">
+    <End Role="statuses" Type="Self.statuses" Multiplicity="1" />
+    <End Role="tickets" Type="Self.tickets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="statuses">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="tickets">
+        <PropertyRef Name="status_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище TicketDBModelContainer">
+    <EntitySet Name="categories" EntityType="Self.categories" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="comments" EntityType="Self.comments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="equipment" EntityType="Self.equipment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="equipment_requests" EntityType="Self.equipment_requests" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="equipment_statuses" EntityType="Self.equipment_statuses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="equipment_write_offs" EntityType="Self.equipment_write_offs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="priorities" EntityType="Self.priorities" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="severities" EntityType="Self.severities" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="statuses" EntityType="Self.statuses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tickets" EntityType="Self.tickets" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__comments__author__70DDC3D8" Association="Self.FK__comments__author__70DDC3D8">
+      <End Role="users" EntitySet="users" />
+      <End Role="comments" EntitySet="comments" />
+    </AssociationSet>
+    <AssociationSet Name="FK__comments__ticket__6FE99F9F" Association="Self.FK__comments__ticket__6FE99F9F">
+      <End Role="tickets" EntitySet="tickets" />
+      <End Role="comments" EntitySet="comments" />
+    </AssociationSet>
+    <AssociationSet Name="FK__equipment__admin__74AE54BC" Association="Self.FK__equipment__admin__74AE54BC">
+      <End Role="users" EntitySet="users" />
+      <End Role="equipment_requests" EntitySet="equipment_requests" />
+    </AssociationSet>
+    <AssociationSet Name="FK__equipment__equip__71D1E811" Association="Self.FK__equipment__equip__71D1E811">
+      <End Role="equipment" EntitySet="equipment" />
+      <End Role="equipment_requests" EntitySet="equipment_requests" />
+    </AssociationSet>
+    <AssociationSet Name="FK__equipment__equip__76969D2E" Association="Self.FK__equipment__equip__76969D2E">
+      <End Role="equipment" EntitySet="equipment" />
+      <End Role="equipment_write_offs" EntitySet="equipment_write_offs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__equipment__statu__72C60C4A" Association="Self.FK__equipment__statu__72C60C4A">
+      <End Role="equipment_statuses" EntitySet="equipment_statuses" />
+      <End Role="equipment_requests" EntitySet="equipment_requests" />
+    </AssociationSet>
+    <AssociationSet Name="FK__equipment__ticke__778AC167" Association="Self.FK__equipment__ticke__778AC167">
+      <End Role="tickets" EntitySet="tickets" />
+      <End Role="equipment_write_offs" EntitySet="equipment_write_offs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__equipment__worke__73BA3083" Association="Self.FK__equipment__worke__73BA3083">
+      <End Role="users" EntitySet="users" />
+      <End Role="equipment_requests" EntitySet="equipment_requests" />
+    </AssociationSet>
+    <AssociationSet Name="FK__equipment__worke__75A278F5" Association="Self.FK__equipment__worke__75A278F5">
+      <End Role="users" EntitySet="users" />
+      <End Role="equipment_write_offs" EntitySet="equipment_write_offs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__tickets__assigne__6A30C649" Association="Self.FK__tickets__assigne__6A30C649">
+      <End Role="users" EntitySet="users" />
+      <End Role="tickets" EntitySet="tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK__tickets__categor__6C190EBB" Association="Self.FK__tickets__categor__6C190EBB">
+      <End Role="categories" EntitySet="categories" />
+      <End Role="tickets" EntitySet="tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK__tickets__priorit__6D0D32F4" Association="Self.FK__tickets__priorit__6D0D32F4">
+      <End Role="priorities" EntitySet="priorities" />
+      <End Role="tickets" EntitySet="tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK__tickets__request__6B24EA82" Association="Self.FK__tickets__request__6B24EA82">
+      <End Role="users" EntitySet="users" />
+      <End Role="tickets" EntitySet="tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK__tickets__severit__6E01572D" Association="Self.FK__tickets__severit__6E01572D">
+      <End Role="severities" EntitySet="severities" />
+      <End Role="tickets" EntitySet="tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK__tickets__status___6EF57B66" Association="Self.FK__tickets__status___6EF57B66">
+      <End Role="statuses" EntitySet="statuses" />
+      <End Role="tickets" EntitySet="tickets" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

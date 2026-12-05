@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2f5be4ac9aac4649bddf23a90ededdf7" Name="Diagram1">
+        <EntityTypeShape EntityType="TicketDBModel.categories" Width="1.5" PointX="0.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.comments" Width="1.5" PointX="3" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.equipment" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.equipment_requests" Width="1.5" PointX="6" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.equipment_statuses" Width="1.5" PointX="3.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.equipment_write_offs" Width="1.5" PointX="3" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.priorities" Width="1.5" PointX="0.75" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.severities" Width="1.5" PointX="0.75" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.statuses" Width="1.5" PointX="0.75" PointY="18.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.tickets" Width="1.5" PointX="3" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TicketDBModel.users" Width="1.5" PointX="0.75" PointY="7.375" IsExpanded="true" />
+        <AssociationConnector Association="TicketDBModel.FK__tickets__categor__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__comments__author__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__comments__ticket__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__equipment__equip__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__equipment__equip__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__equipment__admin__74AE54BC" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__equipment__statu__72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__equipment__worke__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__equipment__ticke__778AC167" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__equipment__worke__75A278F5" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__tickets__priorit__6D0D32F4" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__tickets__severit__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__tickets__status___6EF57B66" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__tickets__assigne__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="TicketDBModel.FK__tickets__request__6B24EA82" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
